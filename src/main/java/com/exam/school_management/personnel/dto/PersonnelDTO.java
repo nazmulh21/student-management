@@ -23,6 +23,7 @@ public class PersonnelDTO {
     private String mother;
     private Boolean isTeacher;
     private Boolean isMPO;
+    private Integer priorityOrder;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate joinDate;

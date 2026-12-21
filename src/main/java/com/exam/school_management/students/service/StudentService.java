@@ -79,7 +79,7 @@ public class StudentService {
     }
 
     public List<StudentInfo> getAllStudent() {
-        return studentRepo.findAllByOrderByIdDesc();
+        return studentRepo.findAllByOrderByRollAsc();
     }
 
     public StudentInfo getStudentByRollClassAndAcademicYear(Long roll, Long classId, Long year) {
@@ -341,6 +341,10 @@ public class StudentService {
 
     public List<StudentProjos> getStudentNames(Long classId, Long academicYear){
         return studentRepo.getStuNamesByClassIdAndAcademicYear(classId,academicYear);
+    }
+
+    public List<StudentProjos> getActiveStudents(){
+        return studentRepo.getActiveStudents();
     }
 
 }

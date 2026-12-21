@@ -47,6 +47,5 @@ public class StudentProjos {
         this.roll=roll;
         this.className=className;
 
-
     }
 }

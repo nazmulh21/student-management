@@ -375,4 +375,10 @@ public class StudentController {
         }
         return ResponseEntity.notFound().build();
     }
+
+
+    @GetMapping("/active/students") //its not uses in this time
+    public List<StudentProjos> getActiveList(){
+        return studentService.getActiveStudents();
+    }
 }

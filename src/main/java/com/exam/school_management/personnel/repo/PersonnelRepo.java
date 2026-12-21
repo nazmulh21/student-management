@@ -32,6 +32,12 @@ public interface PersonnelRepo extends JpaRepository<PersonnelInfo,Long> {
     List<PersonnelInfo> findAllPersonnelOrderedByDesignation();
 
 
+    @Query("SELECT p FROM PersonnelInfo p ORDER BY p.priorityOrder ASC NULLS LAST")
+    List<PersonnelInfo> findAllPersonnelOrderedByPriorityOrderAsc();
+
+
+
+
     @Query("SELECT new com.exam.school_management.personnel.dto.PersonProjos(" +
             "p.id, " +
             "p.name, " +
@@ -55,13 +61,15 @@ public interface PersonnelRepo extends JpaRepository<PersonnelInfo,Long> {
             "p.name, " +
             "p.designationInfo.designation) " +
             "FROM PersonnelInfo p LEFT JOIN p.jobStatusInfo j " +
-            "WHERE (j.status IS NULL OR j.status NOT IN ('Retired', 'Transferred', 'Resigned')) AND p.isMPO=true")
+            "WHERE (j.status IS NULL OR j.status NOT IN ('Retired', 'Transferred', 'Resigned')) AND p.isMPO=true " +
+            "ORDER BY p.priorityOrder ASC NULLS LAST")
     List<PersonProjos> getOnlyMPOPersonList();
 
 
     @Query("SELECT p " +
             "FROM PersonnelInfo p LEFT JOIN p.jobStatusInfo j " +
-            "WHERE (j.status IS NULL OR j.status NOT IN ('Retired', 'Transferred', 'Resigned')) AND p.isMPO=true")
+            "WHERE (j.status IS NULL OR j.status NOT IN ('Retired', 'Transferred', 'Resigned')) AND p.isMPO=true " +
+            "ORDER BY p.priorityOrder ASC NULLS LAST")
     List<PersonnelInfo> getOnlyMPOPersonAllDataList();
 
 }

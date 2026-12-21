@@ -98,6 +98,10 @@ public class PersonnelService {
         return personnelRepo.findAllPersonnelOrderedByDesignation();
     }
 
+    public List<PersonnelInfo> getPersonnelListt(){
+        return personnelRepo.findAllPersonnelOrderedByPriorityOrderAsc();
+    }
+
     public List<PersonProjos> list(){
         return personnelRepo.getPersonList();
     }

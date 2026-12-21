@@ -38,7 +38,7 @@ public interface StudentRepo extends JpaRepository<StudentInfo, Long> {
 
    Optional<StudentInfo> findByStuUniqueId(String uId);
 
-    List<StudentInfo> findAllByOrderByIdDesc();
+    List<StudentInfo> findAllByOrderByRollAsc();
 
     List<StudentInfo> findAllByAcademicYearAndScholarshipInfoScholarshipIdIsNullAndIsActiveTrue(Long academicYear);
 
@@ -84,6 +84,13 @@ public interface StudentRepo extends JpaRepository<StudentInfo, Long> {
     List<StudentProjos> getStuNamesByClassIdAndAcademicYear(
             @Param("classId") Long classId,
             @Param("academicYear") Long academicYear
+    );
+
+    @Query("SELECT new com.exam.school_management.students.dto.StudentProjos(s.id, s.studentName, s.roll, s.classInfo.className) " +
+            "FROM StudentInfo s " +
+            "WHERE s.isActive = true "
+           )
+    List<StudentProjos> getActiveStudents(
     );
 
 }

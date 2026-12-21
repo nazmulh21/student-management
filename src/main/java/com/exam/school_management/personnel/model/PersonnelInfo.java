@@ -64,6 +64,9 @@ public class PersonnelInfo {
     @Column(name = "is_mpo")
     private Boolean isMPO;
 
+    @Column(name = "priority_order")
+    private Integer priorityOrder;
+
     @JsonSerialize(using = LocalDateSerializer.class)
     @JsonFormat(pattern = "dd-MM-yyyy")
     @Column(name = "join_date")

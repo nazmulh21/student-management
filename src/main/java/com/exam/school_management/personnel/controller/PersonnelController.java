@@ -46,6 +46,7 @@ public class PersonnelController {
     @PreAuthorize("hasAnyAuthority('ADD_PERSONNEL')")
     @PostMapping(value = "/save", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> doSave(@ModelAttribute PersonnelDTO dto) {
+        System.out.println("priorityId::"+dto.getPriorityOrder());
 
         MultipartFile multipartFile = dto.getImage();
 
@@ -82,6 +83,10 @@ public class PersonnelController {
             entity.setVillage(dto.getVillage());
             entity.setIsTeacher(dto.getIsTeacher());
             entity.setIsMPO(dto.getIsMPO());
+
+            if (dto.getPriorityOrder() != null) {
+                entity.setPriorityOrder(dto.getPriorityOrder());
+            }
 
             if (isNumeric(dto.getBloodId())) entity.setBloodInfo(new BloodInfo(Long.parseLong(dto.getBloodId())));
             if (isNumeric(dto.getDistrictId())) entity.setDistrictInfo(new DistrictInfo(Long.parseLong(dto.getDistrictId())));
@@ -143,7 +148,7 @@ public class PersonnelController {
     @PreAuthorize("hasAnyAuthority('PERSONNEL_LIST')")
     @GetMapping("/list")
     public List<PersonnelInfo> getList(){
-        List<PersonnelInfo> list=personnelService.getPersonnelList();
+        List<PersonnelInfo> list=personnelService.getPersonnelListt();
         System.out.println("all personnel list designation wise"+list);
         return list;
     }
@@ -204,6 +209,10 @@ public class PersonnelController {
             entity.setVillage(dto.getVillage());
             entity.setIsTeacher(dto.getIsTeacher());
             entity.setIsMPO(dto.getIsMPO());
+
+            if (dto.getPriorityOrder() != null) {
+                entity.setPriorityOrder(dto.getPriorityOrder());
+            }
 
             // ৪. ফরেন কি ম্যাপিং (Null-Safe & Type-Safe)
             if (isNumeric(dto.getBloodId())) entity.setBloodInfo(new BloodInfo(Long.parseLong(dto.getBloodId())));
