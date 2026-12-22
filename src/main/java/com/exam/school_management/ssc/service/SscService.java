@@ -48,5 +48,9 @@ public class SscService {
         }).collect(Collectors.toList());
     }
 
+    public SscInfo findById(Long id){
+        return sscRepo.findById(id).get();
+    }
+
 
 }

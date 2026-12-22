@@ -2,6 +2,7 @@ package com.exam.school_management.ssc.model;
 
 import com.exam.school_management.academic_year.model.AcademicYearInfo;
 import com.exam.school_management.group.model.GroupInfo;
+import com.exam.school_management.personnel.model.PersonnelInfo;
 import com.exam.school_management.religion.model.ReligionInfo;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -43,6 +44,10 @@ public class SscInfo {
     @ManyToOne(fetch = FetchType.EAGER) // <-- Changed to EAGER
     @JoinColumn(name = "group_id")
     private GroupInfo groupInfo;
+
+    @ManyToOne(fetch = FetchType.EAGER) // <-- Changed to EAGER
+    @JoinColumn(name = "personnel_id")
+    private PersonnelInfo personnelInfo;
 
     @Column(name = "point")
     private String point;
