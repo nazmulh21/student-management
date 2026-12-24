@@ -8,6 +8,7 @@ import com.exam.school_management.district.model.DistrictInfo;
 import com.exam.school_management.enums.Status;
 import com.exam.school_management.group.model.GroupInfo;
 import com.exam.school_management.religion.model.ReligionInfo;
+import com.exam.school_management.students.dto.ClassCountProjection;
 import com.exam.school_management.students.dto.StudentProjos;
 import com.exam.school_management.students.dto.StudentsPromoteDTO;
 import com.exam.school_management.students.model.StudentImage;
@@ -380,5 +381,45 @@ public class StudentController {
     @GetMapping("/active/students") //its not uses in this time
     public List<StudentProjos> getActiveList(){
         return studentService.getActiveStudents();
+    }
+
+
+
+    public List<ClassCountProjection> countStudentsByYearRange(Long startYear, Long endYear, boolean onlyActive) {
+        if (startYear == null && endYear == null) {
+            return List.of();
+        }
+        Long low = (startYear != null && endYear != null)
+                ? Math.min(startYear, endYear)
+                : (startYear != null ? startYear : endYear);
+        Long high = (startYear != null && endYear != null)
+                ? Math.max(startYear, endYear)
+                : low;
+        return studentService.countStudentsByYearRange(low, high, onlyActive);
+    }
+
+    @GetMapping("/class-summary-range")
+    public ResponseEntity<List<ClassCountProjection>> getClassSummaryRange(
+            @RequestParam Long startYear,
+            @RequestParam Long endYear,
+            @RequestParam(defaultValue = "false") boolean onlyActive
+    ) {
+        return ResponseEntity.ok(
+                studentService.countStudentsByYearRange(startYear, endYear, onlyActive)
+        );
+    }
+
+    @GetMapping("/class-summary")
+    public ResponseEntity<List<ClassCountProjection>> getClassSummary(
+            @RequestParam(required = false) Long year,
+            @RequestParam(defaultValue = "false") boolean onlyActive
+    ) {
+        Long targetYear = (year != null) ? year : (long) YearMonth.now().getYear();
+        return ResponseEntity.ok(studentService.countStudentsByYear(targetYear, onlyActive));
+    }
+
+    @GetMapping("/academic-years")
+    public ResponseEntity<List<Long>> getAcademicYears() {
+        return ResponseEntity.ok(studentService.getAcademicYears());
     }
 }

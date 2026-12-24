@@ -43,5 +43,9 @@ public interface PersonnelLeaveRepo extends JpaRepository<PersonnelLeaveBalanceI
     )
     LeaveBalanceProjos getRemainingOrAllocateDays(@Param("leaveTypeId") Long leaveTypeId, @Param("personnelId") Long personnelId);
 
-    Optional<PersonnelLeaveBalanceInfo> findByPersonnelInfoId(Long personnelId);
+    @Query("select f from PersonnelLeaveBalanceInfo f where f.personnelInfo.id = :personnelId and f.leaveTypeInfo.id = :leaveTypeId and f.year = :year")
+    Optional<PersonnelLeaveBalanceInfo> getLeaveBalance(
+            @Param("personnelId") Long personnelId,
+            @Param("leaveTypeId") Long leaveTypeId,
+            @Param("year") int year);
 }

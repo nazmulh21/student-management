@@ -13,6 +13,7 @@ import com.exam.school_management.religion.model.ReligionInfo;
 import com.exam.school_management.religion.repo.ReligionRepo;
 import com.exam.school_management.scholarship.model.ScholarshipInfo;
 import com.exam.school_management.scholarship.repo.ScholarshipRepo;
+import com.exam.school_management.students.dto.ClassCountProjection;
 import com.exam.school_management.students.dto.StudentProjos;
 import com.exam.school_management.students.dto.StudentsPromoteDTO;
 import com.exam.school_management.students.model.StudentImage;
@@ -27,6 +28,7 @@ import com.exam.school_management.union.repo.UnionRepo;
 import com.exam.school_management.students.model.StudentInfo;
 
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -345,6 +347,27 @@ public class StudentService {
 
     public List<StudentProjos> getActiveStudents(){
         return studentRepo.getActiveStudents();
+    }
+
+    public List<ClassCountProjection> countStudentsByYear(Long year, boolean onlyActive) {
+        return studentRepo.countStudentsByYear(year, onlyActive);
+    }
+
+    public List<ClassCountProjection> countStudentsByYearRange(Long startYear, Long endYear, boolean onlyActive) {
+        if (startYear == null && endYear == null) {
+            return List.of();
+        }
+        Long low = (startYear != null && endYear != null)
+                ? Math.min(startYear, endYear)
+                : (startYear != null ? startYear : endYear);
+        Long high = (startYear != null && endYear != null)
+                ? Math.max(startYear, endYear)
+                : low;
+        return studentRepo.countStudentsByYearRange(low, high, onlyActive);
+    }
+
+    public List<Long> getAcademicYears() {
+        return studentRepo.findDistinctAcademicYears();
     }
 
 }

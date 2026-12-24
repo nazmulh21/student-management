@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Table(name = "ssc_info")
 @Entity
@@ -48,6 +49,14 @@ public class SscInfo {
     @ManyToOne(fetch = FetchType.EAGER) // <-- Changed to EAGER
     @JoinColumn(name = "personnel_id")
     private PersonnelInfo personnelInfo;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+
 
     @Column(name = "point")
     private String point;

@@ -1,6 +1,7 @@
 package com.exam.school_management.students.repo;
 
 import com.exam.school_management.leave_management.dto.LeaveRequestProjos;
+import com.exam.school_management.students.dto.ClassCountProjection;
 import com.exam.school_management.students.dto.StudentProjos;
 import com.exam.school_management.students.model.StudentInfo;
 import org.springframework.data.jpa.repository.EntityGraph; // <-- ADD THIS IMPORT
@@ -92,5 +93,55 @@ public interface StudentRepo extends JpaRepository<StudentInfo, Long> {
            )
     List<StudentProjos> getActiveStudents(
     );
+
+
+    @Query("""
+    SELECT s.academicYear AS academicYear,
+           c.id AS classId,
+           c.className AS className,
+           g.id AS groupId,
+           COALESCE(g.groupName, 'General') AS groupName,
+           COUNT(s.id) AS studentCount
+    FROM StudentInfo s
+    JOIN s.classInfo c
+    LEFT JOIN s.groupInfo g
+    WHERE s.academicYear = :year
+      AND (:onlyActive = false OR COALESCE(s.isActive, false) = true)
+    GROUP BY s.academicYear, c.id, c.className, g.id, g.groupName
+    ORDER BY c.id ASC, g.id ASC
+    """)
+    List<ClassCountProjection> countStudentsByYear(
+            @Param("year") Long year,
+            @Param("onlyActive") boolean onlyActive
+    );
+
+    @Query("""
+    SELECT s.academicYear AS academicYear,
+           c.id AS classId,
+           c.className AS className,
+           g.id AS groupId,
+           COALESCE(g.groupName, 'General') AS groupName,
+           COUNT(s.id) AS studentCount
+    FROM StudentInfo s
+    JOIN s.classInfo c
+    LEFT JOIN s.groupInfo g
+    WHERE s.academicYear BETWEEN :startYear AND :endYear
+      AND (:onlyActive = false OR COALESCE(s.isActive, false) = true)
+    GROUP BY s.academicYear, c.id, c.className, g.id, g.groupName
+    ORDER BY s.academicYear ASC, c.id ASC, g.id ASC
+    """)
+    List<ClassCountProjection> countStudentsByYearRange(
+            @Param("startYear") Long startYear,
+            @Param("endYear") Long endYear,
+            @Param("onlyActive") boolean onlyActive
+    );
+
+    @Query("""
+    SELECT DISTINCT s.academicYear
+    FROM StudentInfo s
+    WHERE s.academicYear IS NOT NULL
+    ORDER BY s.academicYear DESC
+    """)
+    List<Long> findDistinctAcademicYears();
 
 }

@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -20,9 +21,11 @@ public class SscController {
         this.sscService = sscService;
     }
 
-    @PostMapping("/save")
-    public ResponseEntity<?> save(@RequestBody SscInfo sscInfo){
+    @PostMapping("/save/{userId}")
+    public ResponseEntity<?> save(@PathVariable Long userId, @RequestBody SscInfo sscInfo){
         //System.out.println("ssc"+sscInfo);
+        sscInfo.setCreatedAt(LocalDateTime.now());
+        sscInfo.setPersonnelInfo(new PersonnelInfo(userId));
         return ResponseEntity.ok(sscService.save(sscInfo));
     }
 
@@ -40,6 +43,7 @@ public class SscController {
         oldData.setSession(newData.getSession());
         oldData.setYear(newData.getYear());
         oldData.setPersonnelInfo(new PersonnelInfo(personnel_id));
+        oldData.setUpdatedAt(LocalDateTime.now());
         if (newData.getGroupInfo() != null) {
             oldData.setGroupInfo(newData.getGroupInfo());
         }

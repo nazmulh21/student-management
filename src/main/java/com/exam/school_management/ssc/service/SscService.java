@@ -9,6 +9,7 @@ import com.exam.school_management.students.repo.StudentRepo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,6 +25,7 @@ public class SscService {
     }
 
     public SscInfo save(SscInfo sscInfo){
+
         return sscRepo.save(sscInfo);
     }
 

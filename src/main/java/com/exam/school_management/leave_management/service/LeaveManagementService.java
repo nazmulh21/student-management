@@ -47,7 +47,10 @@ public class LeaveManagementService {
         LocalDate yearStart = LocalDate.of(currentYear, 1, 1);
 
         Long personnelId = request.getPersonnelInfo().getId();
-        Optional<PersonnelLeaveBalanceInfo> balanceInfo = leaveBalanceService.findByPersonnelId(personnelId);
+        Long leaveTypeId=request.getLeaveTypeInfo().getId();
+        int year = LocalDate.now().getYear();
+
+        Optional<PersonnelLeaveBalanceInfo> balanceInfo = leaveBalanceService.findByPersonnelId(personnelId,leaveTypeId,year);
 
         if (balanceInfo.isPresent()) {
             double remainingDaysValidation = balanceInfo.get().getSetRemainingForValidation();
@@ -136,7 +139,9 @@ public class LeaveManagementService {
 
         // ৪. ব্যালেন্স ইনফো ফেচ করা (এখানে রিকোয়েস্টের ভেতরে থাকা personnelInfo থেকে আইডি নিতে হবে)
         Long personnelId = request.getPersonnelInfo().getId();
-        Optional<PersonnelLeaveBalanceInfo> balanceInfo = leaveBalanceService.findByPersonnelId(personnelId);
+        Long leaveTypeId=request.getLeaveTypeInfo().getId();
+        int year = LocalDate.now().getYear();
+        Optional<PersonnelLeaveBalanceInfo> balanceInfo = leaveBalanceService.findByPersonnelId(personnelId,leaveTypeId,year);
 
         if (balanceInfo.isPresent()) {
             PersonnelLeaveBalanceInfo balance = balanceInfo.get();

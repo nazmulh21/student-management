@@ -129,7 +129,7 @@ public class LeaveBalanceService {
            return balanceRepository.getRemainingOrAllocateDays(leaveTypeId,personnelId);
     }
 
-    public Optional<PersonnelLeaveBalanceInfo> findByPersonnelId(Long personnelId){
-        return balanceRepository.findByPersonnelInfoId(personnelId);
+    public Optional<PersonnelLeaveBalanceInfo> findByPersonnelId(Long personnelId,Long leaveTypeId, int year){
+        return balanceRepository.getLeaveBalance(personnelId,leaveTypeId,year);
     }
 }
