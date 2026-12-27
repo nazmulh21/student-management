@@ -31,4 +31,5 @@ public class StudentDTO {
     private String guardianMobile;
     private String guardianAddress;
     private Long userId;
+    private Long serialNo;
 }

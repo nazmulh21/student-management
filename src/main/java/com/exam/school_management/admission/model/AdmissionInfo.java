@@ -15,6 +15,9 @@ public class AdmissionInfo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "serial_no")
+    private Long serialNo;
+
     @Column(name="stu_id")
     private String stuId;
 

@@ -70,6 +70,8 @@ public class StudentController {
             }
         }
 
+
+
         StudentInfo entity = new StudentInfo();
         MultipartFile multipartFile = dto.getImage();
         SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -103,6 +105,7 @@ public class StudentController {
         ClassInfo classInfo = new ClassInfo(dto.getClassId());
         entity.setClassInfo(classInfo);
 
+
         if (dto.getBloodId() != null) {
             entity.setBloodInfo(new BloodInfo(dto.getBloodId()));
         }
@@ -125,7 +128,7 @@ public class StudentController {
             entity.setReligionInfo(new ReligionInfo(dto.getReligionId()));
         }
 
-        // যদি ইমেজ দেওয়া হয়ে থাকে, তবে ফাইলের নাম সেট করা হচ্ছে
+        // যদি ইমেজ দেওয়া হয়ে থাকে, তবে ফাইলের নাম সেট করা হচ্ছে
         if (multipartFile != null && !multipartFile.isEmpty()) {
             String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
             entity.setFileName(fileName);
@@ -170,10 +173,21 @@ public class StudentController {
 
             Long admissionTest = Status.ADMISSION.getValue().longValue();
             if(dto.getClassId().equals(admissionTest)){
+                Long serialNo = dto.getSerialNo();
+                if (serialNo != null) {
+                    boolean serialExists = admissionService.existsBySerialNoAndAcademicYear(serialNo, year);
+                    // একই ক্লাস ও একই বছরের জন্য চেক করতে চাইলে নিচের লাইনটি ব্যবহার করুন:
+                    // boolean serialExists = studentService.existsBySerialNoClassAndAcademicYear(serialNo, classId, year);
+                    if (serialExists) {
+                        return ResponseEntity.badRequest().body("Please Duplicate Serial : " + serialNo);
+                    }
+                }
+
                 AdmissionInfo admission = new AdmissionInfo();
                 admission.setStuId(entity.getStuUniqueId());
                 admission.setStuName(dto.getStudentName());
                 admission.setFather(dto.getFather());
+                admission.setSerialNo(dto.getSerialNo());
                 admission.setAcademicYear(year);
                 admission.setActive(true);
                 admission.setCreateDate(new Date());

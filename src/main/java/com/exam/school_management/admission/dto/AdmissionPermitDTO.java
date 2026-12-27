@@ -9,4 +9,5 @@ public class AdmissionPermitDTO {
     private Long academicYear;
     private Long roll;
     private Long admissionResult;
+    private Long serialNo;
 }

@@ -11,7 +11,7 @@ import java.util.Optional;
 @Repository
 public interface AdmissionRepo extends JpaRepository<AdmissionInfo,Long> {
 
-    @Query(value = "select s from AdmissionInfo s where s.isActive = true")
+    @Query("select s from AdmissionInfo s where s.isActive = true order by s.serialNo asc")
     List<AdmissionInfo> getAdmissionList();
 
     Optional<AdmissionInfo> findByStuId(String stuId);
@@ -19,5 +19,7 @@ public interface AdmissionRepo extends JpaRepository<AdmissionInfo,Long> {
     boolean existsByStuIdAndIsActive(String stuId, boolean isActive);
 
     boolean existsByStuId(String stuId);
+
+    boolean existsBySerialNoAndAcademicYear(Long serialNo, Long academicYear);
 
 }

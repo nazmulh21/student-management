@@ -63,6 +63,7 @@ public class StudentInfo {
     @Column(name = "academic_year")
     private Long  academicYear;
 
+
     @ManyToOne(fetch = FetchType.EAGER) // <-- Changed to EAGER
     @JoinColumn(name = "class_id")
     private ClassInfo classInfo;

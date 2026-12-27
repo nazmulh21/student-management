@@ -144,4 +144,6 @@ public interface StudentRepo extends JpaRepository<StudentInfo, Long> {
     """)
     List<Long> findDistinctAcademicYears();
 
+
+
 }

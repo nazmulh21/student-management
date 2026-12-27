@@ -98,5 +98,10 @@ public class AdmissionService {
     }
 
 
+    public boolean existsBySerialNoAndAcademicYear(Long serialNo, Long academicYear) {
+        return admissionRepo.existsBySerialNoAndAcademicYear(serialNo, academicYear);
+    }
+
+
 
 }
